@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>대구·경북 경제정책 불확실성 지수 | Daegu–Gyeongbuk EPU Index</title>
-  <meta name="description" content="소형 대규모 언어모델(sLLM)과 합산 비율(Pooling Ratio) 산식 기반 대구·경북 경제정책 불확실성 지수(EPU-GB, EPU-DG) 시계열 포털 (2007.01–2026.09)" />
+  <meta name="description" content="소형 대규모 언어모델(sLLM)과 합산 비율(Pooling Ratio) 산식 기반 대구·경북 경제정책 불확실성 지수(EPU-DG, EPU-GB) 시계열 포털" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
   <link rel="stylesheet" href="assets/styles.css" />
@@ -18,7 +18,7 @@
         <span class="brand-title" data-i18n="nav_brand">대구·경북 경제정책 불확실성 지수</span>
       </a>
       <nav class="main-nav" aria-label="Primary">
-        <a href="#quad-view" data-i18n="nav_quad">원천별 개별 지수</a>
+        <a href="#quad-view" data-i18n="nav_quad">개별 지수</a>
         <a href="#comparison" data-i18n="nav_compare">시계열 비교</a>
         <a href="#indices" data-i18n="nav_methodology">지수 구성·방법론</a>
         <a href="#citation" data-i18n="nav_citation">참조 논문·인용</a>
@@ -54,7 +54,7 @@
         <div class="quad-toolbar">
           <div class="quad-toolbar-title">
             <span class="dot-indicator"></span>
-            <strong data-i18n="quad_heading">지역·원천별 개별 지수 추이 (EPU-GB-N · EPU-GB-R · EPU-DG-N · EPU-DG-R)</strong>
+            <strong data-i18n="quad_heading">개별 지수 추이 (1행: EPU-DG-N · EPU-GB-N / 2행: EPU-DG-R · EPU-GB-R)</strong>
           </div>
           <div class="quad-controls">
             <div class="sub-control">
@@ -81,58 +81,46 @@
           </div>
         </div>
 
-        <!-- 2x2 Four-Panel Grid -->
+        <!-- 2x2 Four-Panel Grid: Row 1 (EPU-DG-N, EPU-GB-N) / Row 2 (EPU-DG-R, EPU-GB-R) -->
         <div class="quad-grid">
-          <!-- Panel 1: EPU-GB-N -->
-          <article class="quad-panel panel-gb">
-            <div class="quad-panel-head">
-              <div>
-                <span class="code-badge gb-solid">EPU-GB-N</span>
-                <h2 class="quad-panel-title" data-i18n="q_title_gbn">경상북도 중앙·대외 정책 기인 지수</h2>
-              </div>
-              <div class="quad-stat" id="qstat-EPU_GB_N"></div>
-            </div>
-            <div id="chart-EPU_GB_N" class="quad-canvas" role="img" aria-label="EPU-GB-N time series"></div>
-          </article>
-
-          <!-- Panel 2: EPU-GB-R -->
-          <article class="quad-panel panel-gb">
-            <div class="quad-panel-head">
-              <div>
-                <span class="code-badge gb">EPU-GB-R</span>
-                <h2 class="quad-panel-title" data-i18n="q_title_gbr">경상북도 지자체 행정 기인 지수</h2>
-              </div>
-              <div class="quad-stat" id="qstat-EPU_GB_R"></div>
-            </div>
-            <div id="chart-EPU_GB_R" class="quad-canvas" role="img" aria-label="EPU-GB-R time series"></div>
-          </article>
-
-          <!-- Panel 3: EPU-DG-N -->
+          <!-- Row 1, Col 1: EPU-DG-N -->
           <article class="quad-panel panel-dg">
             <div class="quad-panel-head">
-              <div>
-                <span class="code-badge dg-solid">EPU-DG-N</span>
-                <h2 class="quad-panel-title" data-i18n="q_title_dgn">대구광역시 중앙·대외 정책 기인 지수</h2>
-              </div>
-              <div class="quad-stat" id="qstat-EPU_DG_N"></div>
+              <span class="code-badge dg-solid">EPU-DG-N</span>
+              <h2 class="quad-panel-title" data-i18n="q_title_dgn">중앙정부에서 기인한 대구의 불확실성</h2>
             </div>
             <div id="chart-EPU_DG_N" class="quad-canvas" role="img" aria-label="EPU-DG-N time series"></div>
           </article>
 
-          <!-- Panel 4: EPU-DG-R -->
+          <!-- Row 1, Col 2: EPU-GB-N -->
+          <article class="quad-panel panel-gb">
+            <div class="quad-panel-head">
+              <span class="code-badge gb-solid">EPU-GB-N</span>
+              <h2 class="quad-panel-title" data-i18n="q_title_gbn">중앙정부에서 기인한 경북의 불확실성</h2>
+            </div>
+            <div id="chart-EPU_GB_N" class="quad-canvas" role="img" aria-label="EPU-GB-N time series"></div>
+          </article>
+
+          <!-- Row 2, Col 1: EPU-DG-R -->
           <article class="quad-panel panel-dg">
             <div class="quad-panel-head">
-              <div>
-                <span class="code-badge dg">EPU-DG-R</span>
-                <h2 class="quad-panel-title" data-i18n="q_title_dgr">대구광역시 지자체 행정 기인 지수</h2>
-              </div>
-              <div class="quad-stat" id="qstat-EPU_DG_R"></div>
+              <span class="code-badge dg">EPU-DG-R</span>
+              <h2 class="quad-panel-title" data-i18n="q_title_dgr">대구시 및 지자체에서 기인한 대구의 불확실성</h2>
             </div>
             <div id="chart-EPU_DG_R" class="quad-canvas" role="img" aria-label="EPU-DG-R time series"></div>
           </article>
+
+          <!-- Row 2, Col 2: EPU-GB-R -->
+          <article class="quad-panel panel-gb">
+            <div class="quad-panel-head">
+              <span class="code-badge gb">EPU-GB-R</span>
+              <h2 class="quad-panel-title" data-i18n="q_title_gbr">경북도 및 지자체에서 기인한 경북의 불확실성</h2>
+            </div>
+            <div id="chart-EPU_GB_R" class="quad-canvas" role="img" aria-label="EPU-GB-R time series"></div>
+          </article>
         </div>
         <p class="quad-footnote" data-i18n="quad_footnote">
-          주: 4개 패널은 시점 마우스 오버 및 구간 확대가 상호 동기화되어 있으며, 각 패널의 점선(100)은 기준기간(2007.01–2025.12) 평균을 나타냅니다. 아래 섹션에서 통합 지수(EPU-GB-A, EPU-DG-A)를 포함한 지역·원천 간 직접 비교 화면을 확인할 수 있습니다.
+          주: 4개 패널은 시점 마우스 오버 및 구간 확대가 상호 동기화되어 있으며, 각 패널의 점선(100)은 기준기간(2007.01–2025.12) 평균을 나타냅니다. 아래 섹션에서 지수 간 직접 비교 화면을 확인할 수 있습니다.
         </p>
       </div>
     </section>
@@ -147,22 +135,14 @@
           </div>
         </div>
 
-        <!-- Latest Snapshot Cards (Integrated above Comparison Chart) -->
-        <div class="section-head-compact">
-          <h3 class="section-kicker" data-i18n="kpi_heading">지수 최신 현황 (2026년 9월 기준)</h3>
-          <span class="section-note" data-i18n="kpi_note">기준기간(2007.01–2025.12) 평균 = 100</span>
-        </div>
-        <div class="kpi-grid" id="kpi-grid"></div>
-
         <div class="chart-card">
           <div class="chart-toolbar">
             <div class="preset-group" role="tablist" aria-label="Series preset">
-              <button type="button" class="chip active" data-view="agg" data-i18n="view_agg">통합 비교 (GB-A vs DG-A)</button>
-              <button type="button" class="chip" data-view="nat" data-i18n="view_nat">중앙·대외 비교 (GB-N vs DG-N)</button>
-              <button type="button" class="chip" data-view="reg" data-i18n="view_reg">지자체 행정 비교 (GB-R vs DG-R)</button>
-              <button type="button" class="chip" data-view="gb" data-i18n="view_gb">경북 지수 비교 (GB-A · N · R)</button>
-              <button type="button" class="chip" data-view="dg" data-i18n="view_dg">대구 지수 비교 (DG-A · N · R)</button>
-              <button type="button" class="chip" data-view="all" data-i18n="view_all">전체 지수 비교</button>
+              <button type="button" class="chip active" data-view="nat" data-i18n="view_nat">N끼리 비교 (DG-N vs GB-N)</button>
+              <button type="button" class="chip" data-view="reg" data-i18n="view_reg">R끼리 비교 (DG-R vs GB-R)</button>
+              <button type="button" class="chip" data-view="agg" data-i18n="view_agg">A끼리 비교 (DG-A vs GB-A)</button>
+              <button type="button" class="chip" data-view="gb_nr" data-i18n="view_gb_nr">경북 지수 (N, R)</button>
+              <button type="button" class="chip" data-view="dg_nr" data-i18n="view_dg_nr">대구 지수 (N, R)</button>
             </div>
 
             <div class="control-row">
@@ -194,7 +174,7 @@
 
           <div id="epu-chart" class="chart-canvas" role="img" aria-label="Daegu-Gyeongbuk EPU comparison chart"></div>
           <p class="chart-footnote" data-i18n="chart_footnote">
-            주: 하단 슬라이더나 마우스 휠로 특정 기간을 확대할 수 있으며, 상단 범례를 클릭해 개별 지수를 선택적으로 비교할 수 있습니다.
+            주: 하단 슬라이더나 마우스 휠로 특정 기간을 확대할 수 있으며, 상단 범례를 클릭해 개별 지수를 선택적으로 표시할 수 있습니다.
           </p>
         </div>
       </div>
@@ -222,7 +202,7 @@
             <div class="method-num">02</div>
             <h3 data-i18n="m2_title">sLLM 문맥 판별 및 원천 분리</h3>
             <p data-i18n="m2_desc">
-              단순 키워드 빈도 집계에서 발생하는 위양성(불확실성 해소 보도 혼입 등)을 극복하기 위해 소형 대규모 언어모델(sLLM)로 기사 문맥을 판독하고, 불확실성 원천을 중앙정부·대외 정책 기인(N), 지자체 행정 기인(R), 통합(A)으로 분리합니다.
+              단순 키워드 빈도 집계에서 발생하는 위양성(불확실성 해소 보도 혼입 등)을 극복하기 위해 소형 대규모 언어모델(sLLM)로 기사 문맥을 판독하고, 중앙정부에서 기인한 불확실성(N), 시·도 및 지자체에서 기인한 불확실성(R), 그리고 N과 R의 통합(A)으로 구분합니다.
             </p>
           </article>
           <article class="method-card">
@@ -248,46 +228,46 @@
               <tr>
                 <th data-i18n="tx_col_code">지수 코드</th>
                 <th data-i18n="tx_col_region">대상 지역</th>
-                <th data-i18n="tx_col_source">불확실성 원천</th>
-                <th data-i18n="tx_col_desc">포착 내용 및 정의</th>
+                <th data-i18n="tx_col_source">구분</th>
+                <th data-i18n="tx_col_desc">설명</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><span class="code-badge gb-solid">EPU-GB-N</span></td>
-                <td data-i18n="reg_gb">경상북도</td>
-                <td data-i18n="src_n">중앙·대외 정책 (N)</td>
-                <td data-i18n="desc_gbn">중앙정부·국회·통화당국 정책 및 대외 통상·관세 충격이 경북 경제주체에 귀착되어 유발하는 불확실성</td>
-              </tr>
-              <tr>
-                <td><span class="code-badge gb">EPU-GB-R</span></td>
-                <td data-i18n="reg_gb">경상북도</td>
-                <td data-i18n="src_r">지자체 행정 (R)</td>
-                <td data-i18n="desc_gbr">경북도청·도의회 및 관할 시·군, 지방공기업의 조례·인허가·예산·지역 사업 지연·갈등에 기인한 불확실성</td>
-              </tr>
-              <tr>
-                <td><span class="code-badge gb-dark">EPU-GB-A</span></td>
-                <td data-i18n="reg_gb">경상북도</td>
-                <td data-i18n="src_a">통합 (A = N &cup; R)</td>
-                <td data-i18n="desc_gba">경상북도 중앙·대외 기인 또는 지자체 행정 기인 요인 중 하나 이상을 충족하는 통합 경제정책 불확실성</td>
-              </tr>
-              <tr>
                 <td><span class="code-badge dg-solid">EPU-DG-N</span></td>
                 <td data-i18n="reg_dg">대구광역시</td>
-                <td data-i18n="src_n">중앙·대외 정책 (N)</td>
-                <td data-i18n="desc_dgn">중앙정부·국회·금융·부동산 규제 및 대외 경제정책 미확정성이 대구 경제주체에 귀착되어 유발하는 불확실성</td>
+                <td>N</td>
+                <td data-i18n="desc_dgn">중앙정부에서 기인한 대구의 불확실성</td>
+              </tr>
+              <tr>
+                <td><span class="code-badge gb-solid">EPU-GB-N</span></td>
+                <td data-i18n="reg_gb">경상북도</td>
+                <td>N</td>
+                <td data-i18n="desc_gbn">중앙정부에서 기인한 경북의 불확실성</td>
               </tr>
               <tr>
                 <td><span class="code-badge dg">EPU-DG-R</span></td>
                 <td data-i18n="reg_dg">대구광역시</td>
-                <td data-i18n="src_r">지자체 행정 (R)</td>
-                <td data-i18n="desc_dgr">대구시청·시의회 및 관할 구·군, 지방공기업의 도시계획·인허가·재정·광역 현안 갈등에 기인한 불확실성</td>
+                <td>R</td>
+                <td data-i18n="desc_dgr">대구시 및 지자체에서 기인한 대구의 불확실성</td>
+              </tr>
+              <tr>
+                <td><span class="code-badge gb">EPU-GB-R</span></td>
+                <td data-i18n="reg_gb">경상북도</td>
+                <td>R</td>
+                <td data-i18n="desc_gbr">경북도 및 지자체에서 기인한 경북의 불확실성</td>
               </tr>
               <tr>
                 <td><span class="code-badge dg-dark">EPU-DG-A</span></td>
                 <td data-i18n="reg_dg">대구광역시</td>
-                <td data-i18n="src_a">통합 (A = N &cup; R)</td>
-                <td data-i18n="desc_dga">대구광역시 중앙·대외 기인 또는 지자체 행정 기인 요인 중 하나 이상을 충족하는 통합 경제정책 불확실성</td>
+                <td>A</td>
+                <td data-i18n="desc_dga">N과 R의 통합</td>
+              </tr>
+              <tr>
+                <td><span class="code-badge gb-dark">EPU-GB-A</span></td>
+                <td data-i18n="reg_gb">경상북도</td>
+                <td>A</td>
+                <td data-i18n="desc_gba">N과 R의 통합</td>
               </tr>
             </tbody>
           </table>
@@ -348,7 +328,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong data-i18n="footer_title">대구·경북 경제정책 불확실성 지수 (EPU-GB &amp; EPU-DG)</strong>
+        <strong data-i18n="footer_title">대구·경북 경제정책 불확실성 지수 (EPU-DG &amp; EPU-GB)</strong>
         <p data-i18n="footer_authors">저자: 황성윤 (경북연구원) · 정태훈 (경북대학교)</p>
       </div>
       <div class="footer-right">

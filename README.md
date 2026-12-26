@@ -1,4 +1,4 @@
-# 대구·경북 경제정책 불확실성 지수 (EPU-GB & EPU-DG)
+# 대구·경북 경제정책 불확실성 지수 (EPU-DG & EPU-GB)
 
 **Daegu–Gyeongbuk Regional Economic Policy Uncertainty Index (`2007.01 – 2026.09`)**
 
@@ -13,14 +13,14 @@
 
 본 웹페이지는 대구·경북 권역 7개 지방일간지 보도를 소형 대규모 언어모델(sLLM)로 문맥 분류하고 합산 비율(Pooling Ratio; Baker, Davis, and Levy, 2022) 방식으로 집계한 월별 지수 추이와 비교 시각화를 제공합니다.
 
-| 코드 (Series) | 지수명 (국문) | Description (English) |
-| :--- | :--- | :--- |
-| `EPU-GB-N` | 경상북도 중앙·대외 정책 기인 불확실성 지수 | Gyeongbuk Central & External Policy EPU |
-| `EPU-GB-R` | 경상북도 지자체 행정 기인 불확실성 지수 | Gyeongbuk Local Government Administration EPU |
-| `EPU-GB-A` | 경상북도 통합 경제정책 불확실성 지수 | Gyeongbuk Aggregate EPU |
-| `EPU-DG-N` | 대구광역시 중앙·대외 정책 기인 불확실성 지수 | Daegu Central & External Policy EPU |
-| `EPU-DG-R` | 대구광역시 지자체 행정 기인 불확실성 지수 | Daegu Local Government Administration EPU |
-| `EPU-DG-A` | 대구광역시 통합 경제정책 불확실성 지수 | Daegu Aggregate EPU |
+| 코드 (Code) | 대상 지역 (Region) | 구분 | 설명 (국문) | Description (English) |
+| :--- | :--- | :---: | :--- | :--- |
+| `EPU-DG-N` | 대구광역시 | N | 중앙정부에서 기인한 대구의 불확실성 | Uncertainty in Daegu originating from the central government |
+| `EPU-GB-N` | 경상북도 | N | 중앙정부에서 기인한 경북의 불확실성 | Uncertainty in Gyeongbuk originating from the central government |
+| `EPU-DG-R` | 대구광역시 | R | 대구시 및 지자체에서 기인한 대구의 불확실성 | Uncertainty in Daegu originating from Daegu City and local governments |
+| `EPU-GB-R` | 경상북도 | R | 경북도 및 지자체에서 기인한 경북의 불확실성 | Uncertainty in Gyeongbuk originating from Gyeongbuk Province and local governments |
+| `EPU-DG-A` | 대구광역시 | A | N과 R의 통합 | Integration of N and R |
+| `EPU-GB-A` | 경상북도 | A | N과 R의 통합 | Integration of N and R |
 
 ---
 
