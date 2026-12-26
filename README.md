@@ -24,27 +24,7 @@
 
 ---
 
-## 2. 참조 논문 및 인용 안내 (Reference Paper & Citation)
+## 2. 참조 논문 (Reference Paper)
 
-본 지수 및 방법론을 참조하실 경우 아래 논문을 인용해 주시기 바랍니다.
-
-- **국문 인용**:
-  > 황성윤·정태훈 (2026), 「경상북도 경제정책 불확실성 지수의 측정」, 『통계연구』, 제31권 제4호, 139-169. https://doi.org/10.22886/jkos.2026.31.4.139
-
-- **English Citation (APA)**:
-  > Hwang, S., & Jung, T. (2026). Measuring Economic Policy Uncertainty in Gyeongsangbuk-do. *Journal of The Korean Official Statistics*, 31(4), 139–169. https://doi.org/10.22886/jkos.2026.31.4.139
-
-- **BibTeX**:
-  ```bibtex
-  @article{hwang2026epugb,
-    title   = {Measuring Economic Policy Uncertainty in Gyeongsangbuk-do},
-    author  = {Hwang, Seongyoon and Jung, Taehun},
-    journal = {Journal of The Korean Official Statistics},
-    volume  = {31},
-    number  = {4},
-    pages   = {139--169},
-    year    = {2026},
-    doi     = {10.22886/jkos.2026.31.4.139},
-    url     = {https://doi.org/10.22886/jkos.2026.31.4.139}
-  }
-  ```
+- 황성윤·정태훈 (2026), 「경상북도 경제정책 불확실성 지수의 측정」, 『통계연구』, 제31권 제4호, 139-169. https://doi.org/10.22886/jkos.2026.31.4.139
+- Hwang, S., & Jung, T. (2026). Measuring Economic Policy Uncertainty in Gyeongsangbuk-do. *Journal of The Korean Official Statistics*, 31(4), 139–169. https://doi.org/10.22886/jkos.2026.31.4.139

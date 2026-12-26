@@ -16,7 +16,7 @@
       nav_quad: "개별 지수",
       nav_compare: "시계열 비교",
       nav_methodology: "지수 구성·방법론",
-      nav_citation: "참조 논문·인용",
+      nav_reference: "참조 논문",
       hero_pill: "Regional Economic Policy Uncertainty · 2007.01 – 2026.09",
       hero_authors: "저자: 황성윤 · 정태훈",
       hero_base: "기준: 2007.01–2025.12 평균 = 100",
@@ -72,13 +72,9 @@
       desc_gbr: "경북도 및 지자체에서 기인한 경북의 불확실성",
       desc_dga: "N과 R의 통합",
       desc_gba: "N과 R의 통합",
-      cite_eyebrow: "REFERENCE PAPER & CITATION",
-      cite_title: "참조 논문 및 인용 안내",
-      btn_open_doi: "논문 DOI 바로가기 ↗",
-      cite_kr_label: "국문 인용 (예시 논문)",
-      cite_en_label: "English Citation (APA)",
-      btn_copy: "복사",
-      copied: "복사됨 ✓",
+      ref_eyebrow: "REFERENCE PAPER",
+      ref_title: "참조 논문",
+      btn_open_doi: "논문 바로가기 (DOI) ↗",
       footer_title: "대구·경북 경제정책 불확실성 지수 (EPU-DG & EPU-GB)",
       footer_authors: "저자: 황성윤 (경북연구원) · 정태훈 (경북대학교)"
     },
@@ -87,7 +83,7 @@
       nav_quad: "Individual Indices",
       nav_compare: "Comparison",
       nav_methodology: "Methodology",
-      nav_citation: "Reference & Citation",
+      nav_reference: "Reference Paper",
       hero_pill: "Regional Economic Policy Uncertainty · 2007.01 – 2026.09",
       hero_authors: "Authors: Seongyoon Hwang · Taehun Jung",
       hero_base: "Base: 2007.01–2025.12 Mean = 100",
@@ -143,13 +139,9 @@
       desc_gbr: "Uncertainty in Gyeongbuk originating from Gyeongbuk Province and local governments",
       desc_dga: "Integration of N and R",
       desc_gba: "Integration of N and R",
-      cite_eyebrow: "REFERENCE PAPER & CITATION",
-      cite_title: "Reference Paper & How to Cite",
-      btn_open_doi: "Open DOI Article ↗",
-      cite_kr_label: "Korean Citation (Example Paper)",
-      cite_en_label: "English Citation (APA)",
-      btn_copy: "Copy",
-      copied: "Copied ✓",
+      ref_eyebrow: "REFERENCE PAPER",
+      ref_title: "Reference Paper",
+      btn_open_doi: "View Article (DOI) ↗",
       footer_title: "Daegu–Gyeongbuk Economic Policy Uncertainty Index (EPU-DG & EPU-GB)",
       footer_authors: "Authors: Seongyoon Hwang (Gyeongbuk Development Institute) · Taehun Jung (Kyungpook National University)"
     }
@@ -220,11 +212,8 @@
     }
   };
 
-  // Row 1: EPU-DG-N, EPU-GB-N | Row 2: EPU-DG-R, EPU-GB-R
   const QUAD_KEYS = ["EPU_DG_N", "EPU_GB_N", "EPU_DG_R", "EPU_GB_R"];
 
-  // Exact 5 Comparison Presets in Requested Order:
-  // 1) N끼리 비교, 2) R끼리 비교, 3) A끼리 비교, 4) 경북 지수(N, R), 5) 대구 지수(N, R)
   const VIEW_PRESETS = {
     nat: ["EPU_DG_N", "EPU_GB_N"],
     reg: ["EPU_DG_R", "EPU_GB_R"],
@@ -577,22 +566,6 @@
   document.getElementById("chk-events").addEventListener("change", (e) => {
     state.showEvents = e.target.checked;
     renderComparisonChart();
-  });
-
-  // Citation copy buttons
-  document.querySelectorAll(".copy-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const targetId = btn.getAttribute("data-copy-target");
-      const targetEl = document.getElementById(targetId);
-      if (!targetEl) return;
-      navigator.clipboard.writeText(targetEl.textContent.trim()).then(() => {
-        const orig = I18N[state.lang].btn_copy;
-        btn.textContent = I18N[state.lang].copied;
-        setTimeout(() => {
-          btn.textContent = I18N[state.lang].btn_copy || orig;
-        }, 1600);
-      });
-    });
   });
 
   applyLanguage("ko");

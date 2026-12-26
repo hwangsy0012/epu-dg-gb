@@ -21,7 +21,7 @@
         <a href="#quad-view" data-i18n="nav_quad">개별 지수</a>
         <a href="#comparison" data-i18n="nav_compare">시계열 비교</a>
         <a href="#indices" data-i18n="nav_methodology">지수 구성·방법론</a>
-        <a href="#citation" data-i18n="nav_citation">참조 논문·인용</a>
+        <a href="#reference" data-i18n="nav_reference">참조 논문</a>
       </nav>
       <div class="header-actions">
         <div class="lang-switch" role="group" aria-label="Language switch">
@@ -275,51 +275,29 @@
       </div>
     </section>
 
-    <!-- Section 4: Reference Paper & Citation -->
-    <section id="citation" class="section-block section-alt">
+    <!-- Section 4: Reference Paper (Clean link & bibliographic entry only) -->
+    <section id="reference" class="section-block section-alt">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow" data-i18n="cite_eyebrow">REFERENCE PAPER &amp; CITATION</span>
-            <h2 class="section-title" data-i18n="cite_title">참조 논문 및 인용 안내</h2>
+            <span class="eyebrow" data-i18n="ref_eyebrow">REFERENCE PAPER</span>
+            <h2 class="section-title" data-i18n="ref_title">참조 논문</h2>
           </div>
           <a class="btn btn-sm btn-primary" href="https://doi.org/10.22886/jkos.2026.31.4.139" target="_blank" rel="noopener noreferrer">
-            <span data-i18n="btn_open_doi">논문 DOI 바로가기 ↗</span>
+            <span data-i18n="btn_open_doi">논문 바로가기 (DOI) ↗</span>
           </a>
         </div>
 
-        <div class="citation-grid">
-          <div class="citation-card">
-            <div class="cite-card-head">
-              <strong data-i18n="cite_kr_label">국문 인용 (예시 논문)</strong>
-              <button type="button" class="copy-btn" data-copy-target="cite-kr-text" data-i18n="btn_copy">복사</button>
-            </div>
-            <p id="cite-kr-text" class="cite-text">황성윤·정태훈 (2026), 「경상북도 경제정책 불확실성 지수의 측정」, 『통계연구』, 제31권 제4호, 139-169. https://doi.org/10.22886/jkos.2026.31.4.139</p>
-
-            <div class="cite-card-head mt-16">
-              <strong data-i18n="cite_en_label">English Citation (APA)</strong>
-              <button type="button" class="copy-btn" data-copy-target="cite-en-text" data-i18n="btn_copy">복사</button>
-            </div>
-            <p id="cite-en-text" class="cite-text">Hwang, S., &amp; Jung, T. (2026). Measuring Economic Policy Uncertainty in Gyeongsangbuk-do. Journal of The Korean Official Statistics, 31(4), 139–169. https://doi.org/10.22886/jkos.2026.31.4.139</p>
-          </div>
-
-          <div class="citation-card">
-            <div class="cite-card-head">
-              <strong>BibTeX</strong>
-              <button type="button" class="copy-btn" data-copy-target="cite-bib-text" data-i18n="btn_copy">복사</button>
-            </div>
-            <pre id="cite-bib-text" class="bib-box">@article{hwang2026epugb,
-  title   = {Measuring Economic Policy Uncertainty in Gyeongsangbuk-do},
-  author  = {Hwang, Seongyoon and Jung, Taehun},
-  journal = {Journal of The Korean Official Statistics},
-  volume  = {31},
-  number  = {4},
-  pages   = {139--169},
-  year    = {2026},
-  doi     = {10.22886/jkos.2026.31.4.139},
-  url     = {https://doi.org/10.22886/jkos.2026.31.4.139}
-}</pre>
-          </div>
+        <div class="reference-card">
+          <p class="ref-entry-kr">
+            황성윤·정태훈 (2026), 「경상북도 경제정책 불확실성 지수의 측정」, 『통계연구』, 제31권 제4호, 139-169.
+          </p>
+          <p class="ref-entry-en">
+            Hwang, S., &amp; Jung, T. (2026). Measuring Economic Policy Uncertainty in Gyeongsangbuk-do. <em>Journal of The Korean Official Statistics</em>, 31(4), 139–169.
+          </p>
+          <a class="ref-doi-link" href="https://doi.org/10.22886/jkos.2026.31.4.139" target="_blank" rel="noopener noreferrer">
+            https://doi.org/10.22886/jkos.2026.31.4.139
+          </a>
         </div>
       </div>
     </section>
