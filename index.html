@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>대구·경북 경제정책 불확실성 지수 | Daegu–Gyeongbuk EPU Index</title>
-  <meta name="description" content="소형 대규모 언어모델(sLLM)과 합산 비율(Pooling Ratio) 산식 기반 대구·경북 경제정책 불확실성 지수(EPU-GB, EPU-DG) 월별 시계열 데이터 포털 (2007.01–2026.09)" />
+  <meta name="description" content="소형 대규모 언어모델(sLLM)과 합산 비율(Pooling Ratio) 산식 기반 대구·경북 경제정책 불확실성 지수(EPU-GB, EPU-DG) 시계열 포털 (2007.01–2026.09)" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body>
-  <!-- Top Academic Bar -->
+  <!-- Top Academic Navigation Bar -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand">
@@ -18,9 +18,9 @@
         <span class="brand-title" data-i18n="nav_brand">대구·경북 경제정책 불확실성 지수</span>
       </a>
       <nav class="main-nav" aria-label="Primary">
-        <a href="#explorer" data-i18n="nav_chart">지수 추이</a>
+        <a href="#quad-view" data-i18n="nav_quad">원천별 개별 지수</a>
+        <a href="#comparison" data-i18n="nav_compare">시계열 비교</a>
         <a href="#indices" data-i18n="nav_methodology">지수 구성·방법론</a>
-        <a href="#data-table" data-i18n="nav_data">월별 데이터</a>
         <a href="#citation" data-i18n="nav_citation">참조 논문·인용</a>
       </nav>
       <div class="header-actions">
@@ -33,85 +33,136 @@
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
-    <section class="hero">
+    <!-- Compact Opening Header + First-Screen 2x2 Four-Panel Chart Interface -->
+    <section id="quad-view" class="opening-section">
       <div class="container">
-        <div class="hero-eyebrow">
-          <span class="pill" data-i18n="hero_pill">Regional Economic Policy Uncertainty · Monthly Series (2007.01 – 2026.09)</span>
+        <div class="opening-banner">
+          <div class="opening-title-group">
+            <div class="eyebrow-row">
+              <span class="pill" data-i18n="hero_pill">Regional Economic Policy Uncertainty · 2007.01 – 2026.09</span>
+              <span class="author-tag" data-i18n="hero_authors">저자: 황성윤 · 정태훈</span>
+              <span class="base-tag" data-i18n="hero_base">기준: 2007.01–2025.12 평균 = 100</span>
+            </div>
+            <h1 class="opening-title" data-i18n="hero_title">대구·경북 경제정책 불확실성 지수</h1>
+            <p class="opening-desc" data-i18n="hero_subtitle">
+              대구·경북 7개 지방일간지 보도를 소형 대규모 언어모델(sLLM)로 문맥 판별하고 합산 비율(Pooling Ratio) 산식으로 집계한 지역별·원천별 월별 지수입니다.
+            </p>
+          </div>
         </div>
-        <h1 class="hero-title" data-i18n="hero_title">대구·경북 경제정책 불확실성 지수</h1>
-        <p class="hero-subtitle" data-i18n="hero_subtitle">
-          대구·경북 권역 7개 지방일간지 보도를 소형 대규모 언어모델(sLLM)로 문맥 판별하고 합산 비율(Pooling Ratio) 산식으로 집계한 경상북도(EPU-GB) 및 대구광역시(EPU-DG) 원천별·통합 월별 지수입니다.
+
+        <!-- Unified Controls for the First-Screen 4-Panel View -->
+        <div class="quad-toolbar">
+          <div class="quad-toolbar-title">
+            <span class="dot-indicator"></span>
+            <strong data-i18n="quad_heading">지역·원천별 개별 지수 추이 (EPU-GB-N · EPU-GB-R · EPU-DG-N · EPU-DG-R)</strong>
+          </div>
+          <div class="quad-controls">
+            <div class="sub-control">
+              <span class="ctrl-label" data-i18n="ctrl_smooth">표시 방식</span>
+              <div class="seg-group" id="quad-smooth-group">
+                <button type="button" class="seg-btn active" data-qma="1" data-i18n="ma_1">월별 원지수</button>
+                <button type="button" class="seg-btn" data-qma="3" data-i18n="ma_3">3개월 이동평균</button>
+                <button type="button" class="seg-btn" data-qma="6" data-i18n="ma_6">6개월 이동평균</button>
+              </div>
+            </div>
+            <div class="sub-control">
+              <span class="ctrl-label" data-i18n="ctrl_range">조회 구간</span>
+              <div class="seg-group" id="quad-range-group">
+                <button type="button" class="seg-btn active" data-qrange="all" data-i18n="range_all">전체 (07–26)</button>
+                <button type="button" class="seg-btn" data-qrange="10y" data-i18n="range_10y">최근 10년</button>
+                <button type="button" class="seg-btn" data-qrange="5y" data-i18n="range_5y">최근 5년</button>
+                <button type="button" class="seg-btn" data-qrange="3y" data-i18n="range_3y">최근 3년</button>
+              </div>
+            </div>
+            <label class="toggle-check">
+              <input type="checkbox" id="chk-quad-events" checked />
+              <span data-i18n="ctrl_events">주요 사건선</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 2x2 Four-Panel Grid -->
+        <div class="quad-grid">
+          <!-- Panel 1: EPU-GB-N -->
+          <article class="quad-panel panel-gb">
+            <div class="quad-panel-head">
+              <div>
+                <span class="code-badge gb-solid">EPU-GB-N</span>
+                <h2 class="quad-panel-title" data-i18n="q_title_gbn">경상북도 중앙·대외 정책 기인 지수</h2>
+              </div>
+              <div class="quad-stat" id="qstat-EPU_GB_N"></div>
+            </div>
+            <div id="chart-EPU_GB_N" class="quad-canvas" role="img" aria-label="EPU-GB-N time series"></div>
+          </article>
+
+          <!-- Panel 2: EPU-GB-R -->
+          <article class="quad-panel panel-gb">
+            <div class="quad-panel-head">
+              <div>
+                <span class="code-badge gb">EPU-GB-R</span>
+                <h2 class="quad-panel-title" data-i18n="q_title_gbr">경상북도 지자체 행정 기인 지수</h2>
+              </div>
+              <div class="quad-stat" id="qstat-EPU_GB_R"></div>
+            </div>
+            <div id="chart-EPU_GB_R" class="quad-canvas" role="img" aria-label="EPU-GB-R time series"></div>
+          </article>
+
+          <!-- Panel 3: EPU-DG-N -->
+          <article class="quad-panel panel-dg">
+            <div class="quad-panel-head">
+              <div>
+                <span class="code-badge dg-solid">EPU-DG-N</span>
+                <h2 class="quad-panel-title" data-i18n="q_title_dgn">대구광역시 중앙·대외 정책 기인 지수</h2>
+              </div>
+              <div class="quad-stat" id="qstat-EPU_DG_N"></div>
+            </div>
+            <div id="chart-EPU_DG_N" class="quad-canvas" role="img" aria-label="EPU-DG-N time series"></div>
+          </article>
+
+          <!-- Panel 4: EPU-DG-R -->
+          <article class="quad-panel panel-dg">
+            <div class="quad-panel-head">
+              <div>
+                <span class="code-badge dg">EPU-DG-R</span>
+                <h2 class="quad-panel-title" data-i18n="q_title_dgr">대구광역시 지자체 행정 기인 지수</h2>
+              </div>
+              <div class="quad-stat" id="qstat-EPU_DG_R"></div>
+            </div>
+            <div id="chart-EPU_DG_R" class="quad-canvas" role="img" aria-label="EPU-DG-R time series"></div>
+          </article>
+        </div>
+        <p class="quad-footnote" data-i18n="quad_footnote">
+          주: 4개 패널은 시점 마우스 오버 및 구간 확대가 상호 동기화되어 있으며, 각 패널의 점선(100)은 기준기간(2007.01–2025.12) 평균을 나타냅니다. 아래 섹션에서 통합 지수(EPU-GB-A, EPU-DG-A)를 포함한 지역·원천 간 직접 비교 화면을 확인할 수 있습니다.
         </p>
-
-        <div class="hero-meta-grid">
-          <div class="meta-item">
-            <span class="meta-label" data-i18n="meta_authors_label">저자</span>
-            <strong class="meta-value" data-i18n="meta_authors_val">황성윤 · 정태훈</strong>
-          </div>
-          <div class="meta-item">
-            <span class="meta-label" data-i18n="meta_period_label">공개 기간</span>
-            <strong class="meta-value" id="meta-period-val">2007.01 – 2026.09 (237개월)</strong>
-          </div>
-          <div class="meta-item">
-            <span class="meta-label" data-i18n="meta_base_label">기준화</span>
-            <strong class="meta-value" data-i18n="meta_base_val">2007.01 – 2025.12 평균 = 100</strong>
-          </div>
-          <div class="meta-item">
-            <span class="meta-label" data-i18n="meta_scope_label">수록 항목</span>
-            <strong class="meta-value" data-i18n="meta_scope_val">주력 6개 지수 (GB / DG × N · R · A)</strong>
-          </div>
-        </div>
-
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="data/EPU_DG_GB_Monthly_Index.xlsx" download>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span data-i18n="btn_dl_xlsx">Excel 데이터 다운로드 (.xlsx)</span>
-          </a>
-          <a class="btn btn-secondary" href="data/EPU_DG_GB_Monthly_Index.csv" download>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            <span data-i18n="btn_dl_csv">CSV 다운로드 (.csv)</span>
-          </a>
-          <a class="btn btn-ghost" href="#citation">
-            <span data-i18n="btn_cite">참조 논문 · BibTeX 인용</span>
-          </a>
-        </div>
       </div>
     </section>
 
-    <!-- 6 Core Indices Snapshot Cards -->
-    <section class="kpi-section" aria-label="Latest index values">
-      <div class="container">
-        <div class="section-head-compact">
-          <h2 class="section-kicker" data-i18n="kpi_heading">주력 6개 지수 최신 현황 (2026년 9월 기준)</h2>
-          <span class="section-note" data-i18n="kpi_note">기준기간(2007.01–2025.12) 평균 = 100</span>
-        </div>
-        <div class="kpi-grid" id="kpi-grid"></div>
-      </div>
-    </section>
-
-    <!-- Interactive Chart Section -->
-    <section id="explorer" class="section-block">
+    <!-- Section 2: Interactive Time-Series Comparison Screen -->
+    <section id="comparison" class="section-block section-alt">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow" data-i18n="chart_eyebrow">INTERACTIVE TIME-SERIES EXPLORER</span>
-            <h2 class="section-title" data-i18n="chart_title">대구·경북 불확실성 지수 시계열 비교</h2>
+            <span class="eyebrow" data-i18n="chart_eyebrow">TIME-SERIES COMPARISON</span>
+            <h2 class="section-title" data-i18n="chart_title">대구·경북 지수 시계열 비교</h2>
           </div>
-          <button type="button" id="btn-export-png" class="btn btn-sm btn-outline">
-            <span data-i18n="btn_save_png">차트 이미지 저장 (PNG)</span>
-          </button>
         </div>
+
+        <!-- Latest Snapshot Cards (Integrated above Comparison Chart) -->
+        <div class="section-head-compact">
+          <h3 class="section-kicker" data-i18n="kpi_heading">지수 최신 현황 (2026년 9월 기준)</h3>
+          <span class="section-note" data-i18n="kpi_note">기준기간(2007.01–2025.12) 평균 = 100</span>
+        </div>
+        <div class="kpi-grid" id="kpi-grid"></div>
 
         <div class="chart-card">
           <div class="chart-toolbar">
             <div class="preset-group" role="tablist" aria-label="Series preset">
               <button type="button" class="chip active" data-view="agg" data-i18n="view_agg">통합 비교 (GB-A vs DG-A)</button>
-              <button type="button" class="chip" data-view="nat" data-i18n="view_nat">중앙·대외 (GB-N vs DG-N)</button>
-              <button type="button" class="chip" data-view="reg" data-i18n="view_reg">지자체 행정 (GB-R vs DG-R)</button>
-              <button type="button" class="chip" data-view="gb" data-i18n="view_gb">경북 3종 (GB)</button>
-              <button type="button" class="chip" data-view="dg" data-i18n="view_dg">대구 3종 (DG)</button>
-              <button type="button" class="chip" data-view="all" data-i18n="view_all">전체 6개 지수</button>
+              <button type="button" class="chip" data-view="nat" data-i18n="view_nat">중앙·대외 비교 (GB-N vs DG-N)</button>
+              <button type="button" class="chip" data-view="reg" data-i18n="view_reg">지자체 행정 비교 (GB-R vs DG-R)</button>
+              <button type="button" class="chip" data-view="gb" data-i18n="view_gb">경북 지수 비교 (GB-A · N · R)</button>
+              <button type="button" class="chip" data-view="dg" data-i18n="view_dg">대구 지수 비교 (DG-A · N · R)</button>
+              <button type="button" class="chip" data-view="all" data-i18n="view_all">전체 지수 비교</button>
             </div>
 
             <div class="control-row">
@@ -136,26 +187,26 @@
 
               <label class="toggle-check">
                 <input type="checkbox" id="chk-events" checked />
-                <span data-i18n="ctrl_events">주요 사건선 표시</span>
+                <span data-i18n="ctrl_events">주요 사건선</span>
               </label>
             </div>
           </div>
 
-          <div id="epu-chart" class="chart-canvas" role="img" aria-label="Daegu-Gyeongbuk EPU time-series chart"></div>
+          <div id="epu-chart" class="chart-canvas" role="img" aria-label="Daegu-Gyeongbuk EPU comparison chart"></div>
           <p class="chart-footnote" data-i18n="chart_footnote">
-            주: 하단 슬라이더나 마우스 휠로 특정 기간을 확대할 수 있으며, 범례를 클릭해 개별 지수를 켜거나 끌 수 있습니다. 점선(100)은 기준기간(2007.01–2025.12) 평균을 나타냅니다.
+            주: 하단 슬라이더나 마우스 휠로 특정 기간을 확대할 수 있으며, 상단 범례를 클릭해 개별 지수를 선택적으로 비교할 수 있습니다.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- 6 Indices Taxonomy & Methodology -->
-    <section id="indices" class="section-block section-alt">
+    <!-- Section 3: Index Taxonomy & Methodology -->
+    <section id="indices" class="section-block">
       <div class="container">
         <div class="section-header">
           <div>
             <span class="eyebrow" data-i18n="meth_eyebrow">INDEX TAXONOMY &amp; METHODOLOGY</span>
-            <h2 class="section-title" data-i18n="meth_title">주력 6개 지수 체계 및 산출 방법론</h2>
+            <h2 class="section-title" data-i18n="meth_title">지수 체계 및 산출 방법론</h2>
           </div>
         </div>
 
@@ -203,7 +254,7 @@
             </thead>
             <tbody>
               <tr>
-                <td><span class="code-badge gb">EPU-GB-N</span></td>
+                <td><span class="code-badge gb-solid">EPU-GB-N</span></td>
                 <td data-i18n="reg_gb">경상북도</td>
                 <td data-i18n="src_n">중앙·대외 정책 (N)</td>
                 <td data-i18n="desc_gbn">중앙정부·국회·통화당국 정책 및 대외 통상·관세 충격이 경북 경제주체에 귀착되어 유발하는 불확실성</td>
@@ -215,13 +266,13 @@
                 <td data-i18n="desc_gbr">경북도청·도의회 및 관할 시·군, 지방공기업의 조례·인허가·예산·지역 사업 지연·갈등에 기인한 불확실성</td>
               </tr>
               <tr>
-                <td><span class="code-badge gb-solid">EPU-GB-A</span></td>
+                <td><span class="code-badge gb-dark">EPU-GB-A</span></td>
                 <td data-i18n="reg_gb">경상북도</td>
                 <td data-i18n="src_a">통합 (A = N &cup; R)</td>
                 <td data-i18n="desc_gba">경상북도 중앙·대외 기인 또는 지자체 행정 기인 요인 중 하나 이상을 충족하는 통합 경제정책 불확실성</td>
               </tr>
               <tr>
-                <td><span class="code-badge dg">EPU-DG-N</span></td>
+                <td><span class="code-badge dg-solid">EPU-DG-N</span></td>
                 <td data-i18n="reg_dg">대구광역시</td>
                 <td data-i18n="src_n">중앙·대외 정책 (N)</td>
                 <td data-i18n="desc_dgn">중앙정부·국회·금융·부동산 규제 및 대외 경제정책 미확정성이 대구 경제주체에 귀착되어 유발하는 불확실성</td>
@@ -233,7 +284,7 @@
                 <td data-i18n="desc_dgr">대구시청·시의회 및 관할 구·군, 지방공기업의 도시계획·인허가·재정·광역 현안 갈등에 기인한 불확실성</td>
               </tr>
               <tr>
-                <td><span class="code-badge dg-solid">EPU-DG-A</span></td>
+                <td><span class="code-badge dg-dark">EPU-DG-A</span></td>
                 <td data-i18n="reg_dg">대구광역시</td>
                 <td data-i18n="src_a">통합 (A = N &cup; R)</td>
                 <td data-i18n="desc_dga">대구광역시 중앙·대외 기인 또는 지자체 행정 기인 요인 중 하나 이상을 충족하는 통합 경제정책 불확실성</td>
@@ -244,56 +295,7 @@
       </div>
     </section>
 
-    <!-- Monthly Data Table Section -->
-    <section id="data-table" class="section-block">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="eyebrow" data-i18n="tbl_eyebrow">MONTHLY DATASET (2007.01 – 2026.09)</span>
-            <h2 class="section-title" data-i18n="tbl_title">월별 지수 데이터 조회 및 다운로드</h2>
-          </div>
-          <div class="table-controls">
-            <label class="filter-item">
-              <span data-i18n="lbl_year_filter">연도 선택</span>
-              <select id="sel-year"></select>
-            </label>
-            <label class="filter-item">
-              <span data-i18n="lbl_sort_order">정렬</span>
-              <select id="sel-sort">
-                <option value="desc" data-i18n="opt_newest">최신순 (2026 → 2007)</option>
-                <option value="asc" data-i18n="opt_oldest">과거순 (2007 → 2026)</option>
-              </select>
-            </label>
-            <a class="btn btn-sm btn-primary" href="data/EPU_DG_GB_Monthly_Index.xlsx" download>.xlsx</a>
-            <a class="btn btn-sm btn-outline" href="data/EPU_DG_GB_Monthly_Index.csv" download>.csv</a>
-            <a class="btn btn-sm btn-outline" href="data/epu_dg_gb.json" download>.json</a>
-          </div>
-        </div>
-
-        <div class="table-scroll-box">
-          <table class="academic-table data-grid-table">
-            <thead>
-              <tr>
-                <th data-i18n="col_date">연월 (YYYY-MM)</th>
-                <th>EPU-GB-N</th>
-                <th>EPU-GB-R</th>
-                <th>EPU-GB-A</th>
-                <th>EPU-DG-N</th>
-                <th>EPU-DG-R</th>
-                <th>EPU-DG-A</th>
-              </tr>
-            </thead>
-            <tbody id="monthly-tbody"></tbody>
-          </table>
-        </div>
-        <div class="table-footer-meta">
-          <span id="row-count-label"></span>
-          <span data-i18n="tbl_unit_note">단위: 지수 (2007.01–2025.12 평균 = 100)</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Reference Paper & Citation Section -->
+    <!-- Section 4: Reference Paper & Citation -->
     <section id="citation" class="section-block section-alt">
       <div class="container">
         <div class="section-header">
@@ -350,14 +352,12 @@
         <p data-i18n="footer_authors">저자: 황성윤 (경북연구원) · 정태훈 (경북대학교)</p>
       </div>
       <div class="footer-right">
-        <a href="https://github.com/hwangsy0012/epu-dg-gb" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
-        <span>·</span>
         <a href="https://doi.org/10.22886/jkos.2026.31.4.139" target="_blank" rel="noopener noreferrer">DOI: 10.22886/jkos.2026.31.4.139</a>
       </div>
     </div>
   </footer>
 
-  <script src="data/epu_dg_gb_data.js"></script>
+  <script src="assets/epu_series.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
   <script src="assets/app.js"></script>
 </body>
